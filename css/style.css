@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --cor-primaria: #080808;
+    --cor-secundaria: #22b366;
+    --cor-texto: #fffdfd;
+
+    --fonte-primaria: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte-primaria);
+    background: var(--cor-primaria);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--cor-primaria);
+}
+
+.logo h1 {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.menu {
+    display: none; /* escondido no mobile */
+}
+
+.menu a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    margin: 0.5rem;
+}
+
+.btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn.verde {
+    background: var(--cor-secundaria);
+    color: var(--cor-texto);
+    transition: 0.3s;
+}
+
+.btn.verde:hover {
+    background: #1a894f;
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.background-video2 {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+.hero-content {
+    z-index: 1;
+    padding: 1rem;
+}
+
+.hero-content h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-content p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.beneficios {
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: 0.7rem;
+    height: 50vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(to bottom, rgba(8, 8, 8, 0.7), #080808 40%, #080808 60%, rgba(8, 8, 8, 0.7));
+}
+
+.botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+.btn-video,
+.btn-report {
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    text-align: center;
+    border: 1px solid white;
+    background: transparent;
+    color: var(--cor-texto);
+}
+
+.btn-video:hover,
+.btn-report:hover {
+    background-color: white;
+    color: black;
+    transition: 0.5s;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr; /* mobile first: sempre coluna */
+    gap: 10px;
+    padding: 1rem;
+}
+
+.card {
+    background: #1a1a1a;
+    padding: 1rem;
+    border: 1px solid #333;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.avaliacoes {
+    padding: 2rem 1rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("../img/Imagem 3.jpg") center/cover no-repeat;
+    height: 100vh;
+}
+
+.avaliacoes .texto {
+    margin-bottom: 1rem;
+}
+
+.formulario {
+    padding: 1rem;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+
+.formulario h2, h3, p{
+    padding: 10px;
+    text-align: start;
+}
+
+#homem {
+    border-radius: 50%;
+    border: 4px solid white;
+    max-width: 50%;
+    margin: 1rem 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 10px;
+}
+
+form input,
+form textarea {
+    padding: 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+form label {
+    color: black;
+}
+
+form button {
+    background: var(--cor-secundaria);
+    color: white;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #1a894f;
+}
+
+@media (min-width: 768px) {
+    .menu {
+        display: flex;
+        align-items: center;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas em tablets */
+    }
+}
+
+@media (min-width: 1024px) {
+    .cards {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas em desktop */
+        height: 60vh;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+    }
+
+    .formulario {
+        font-size: 1.2rem;
+    }
+
+    .beneficios {
+        font-size: 1.2rem;
+        height: 60vh;
+    }
+
+    .avaliacoes {
+        font-size: 1.2rem;
+    }
+
+    .botoes {
+        flex-direction: row;
+    }
+
+    form {
+        width: 50%;
+    }
+}
